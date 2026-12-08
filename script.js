@@ -1,7 +1,7 @@
 const body=document.body;
 const themeToggle=document.getElementById('themeToggle');
-if(localStorage.getItem('matin-theme')==='light')body.classList.add('light');
-themeToggle.addEventListener('click',()=>{body.classList.toggle('light');localStorage.setItem('matin-theme',body.classList.contains('light')?'light':'dark')});
+if(localStorage.getItem('vyro-theme')==='light')body.classList.add('light');
+themeToggle.addEventListener('click',()=>{body.classList.toggle('light');localStorage.setItem('vyro-theme',body.classList.contains('light')?'light':'dark')});
 const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
 menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰'});
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰'}));
@@ -19,7 +19,7 @@ window.addEventListener('scroll',updateProgress,{passive:true});updateProgress()
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.section-head,.panel,.fact,.article,.project,.now-card,.contact,.visual-feature,.visual-tile').forEach((el,index)=>{el.classList.add('reveal');el.style.transitionDelay=(index%4)*55+'ms';revealObserver.observe(el)});
 const mediaModal=document.createElement('div');mediaModal.id='mediaModal';mediaModal.setAttribute('role','dialog');mediaModal.setAttribute('aria-modal','true');mediaModal.setAttribute('aria-label','Image and video viewer');
-mediaModal.innerHTML='<div class="media-modal-box"><button class="media-modal-close" aria-label="Close viewer"><i class="fa-solid fa-xmark"></i></button><div class="media-modal-content"></div><div class="media-modal-caption">MATIN.DEV / VISUAL PLAYGROUND</div></div>';document.body.appendChild(mediaModal);
+mediaModal.innerHTML='<div class="media-modal-box"><button class="media-modal-close" aria-label="Close viewer"><i class="fa-solid fa-xmark"></i></button><div class="media-modal-content"></div><div class="media-modal-caption">VYRO / VEXORA VISUAL LAB</div></div>';document.body.appendChild(mediaModal);
 const mediaContent=mediaModal.querySelector('.media-modal-content');
 function showMedia(html){mediaContent.innerHTML=html;mediaModal.classList.add('open');document.body.style.overflow='hidden';mediaModal.querySelector('.media-modal-close').focus()}
 function hideMedia(){mediaModal.classList.remove('open');document.body.style.overflow='';mediaContent.innerHTML=''}
@@ -38,5 +38,5 @@ document.querySelectorAll('main section[id]').forEach(section=>navObserver.obser
 const visitorForm=document.getElementById('visitorForm');
 const visitorName=document.getElementById('visitorName');
 const profileResult=document.getElementById('profileResult');
-try{const savedVisitor=localStorage.getItem('matin-visitor-name');if(savedVisitor){visitorName.value=savedVisitor;profileResult.textContent='Welcome back, '+savedVisitor+'. Your local visitor badge is ready.';profileResult.classList.add('show')}}catch(e){}
-visitorForm.addEventListener('submit',event=>{event.preventDefault();const name=visitorName.value.trim();if(!name){visitorName.focus();return}try{localStorage.setItem('matin-visitor-name',name)}catch(e){}profileResult.textContent='Badge created for '+name+'. This profile exists only in this browser.';profileResult.classList.add('show')});
+try{const savedVisitor=localStorage.getItem('vyro-visitor-name');if(savedVisitor){visitorName.value=savedVisitor;profileResult.textContent='Welcome back, '+savedVisitor+'. Your local visitor badge is ready.';profileResult.classList.add('show')}}catch(e){}
+visitorForm.addEventListener('submit',event=>{event.preventDefault();const name=visitorName.value.trim();if(!name){visitorName.focus();return}try{localStorage.setItem('vyro-visitor-name',name)}catch(e){}profileResult.textContent='Badge created for '+name+'. This profile exists only in this browser.';profileResult.classList.add('show')});
