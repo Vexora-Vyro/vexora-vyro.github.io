@@ -79,3 +79,28 @@ body.light .profile-demo input{background:#fff;color:#171827}
 body.light .resource-card{background:#fff}
 @media(max-width:900px){.roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.roadmap-grid,.resource-grid,.community-layout{grid-template-columns:1fr}.roadmap-step{min-height:0}.project-cover{height:155px}.resource-card{min-height:0}}
+
+/* VYRO / VEXORA identity refresh — monochrome system */
+:root{--bg:#080808;--panel:#101010;--panel2:#151515;--text:#f5f5f5;--muted:#a0a0a0;--line:#292929;--accent:#f2f2f2;--blue:#bdbdbd}
+.topline{background:linear-gradient(90deg,#fff,#777,transparent)}
+.brand-mark,.btn.primary,.filter.active,.filter:hover{background:#f3f3f3!important;color:#080808!important;border-color:#f3f3f3!important}
+.brand-mark{border-radius:8px}
+.nav-links a:hover,.section-kicker,.eyebrow,.mono,.resource-type,.resource-body a,.article-type,.article-bottom .arrow,.project-link{color:#fff}
+.hero:before,.hero:after{background:radial-gradient(circle,rgba(255,255,255,.09),transparent 68%)}
+.hero h1 span{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.btn.primary{box-shadow:none}
+.btn.primary:hover{box-shadow:0 10px 30px #ffffff18}
+.panel,.fact,.article,.project,.now-card,.contact,.roadmap-step,.community-copy,.profile-demo,.resource-card{background:linear-gradient(145deg,#141414,#0d0d0d);border-color:#292929}
+.project-icon,.profile-avatar{background:#eee;color:#111;border-color:#eee}
+.status,.tag{border-color:#383838;background:#ffffff08;color:#ddd}
+.filter.active,.filter:hover{color:#080808}
+.contact-link:hover{color:#fff;border-color:#aaa}
+#scrollProgress{background:linear-gradient(90deg,#fff,#777,#ddd);box-shadow:none}
+body.light{--bg:#f5f5f5;--panel:#fff;--panel2:#eee;--text:#111;--muted:#666;--line:#ddd;--accent:#111;--blue:#555}
+body.light .brand-mark,body.light .btn.primary,body.light .filter.active,body.light .filter:hover{background:#111!important;color:#fff!important;border-color:#111!important}
+body.light .hero h1 span{background:none!important;color:#111!important;-webkit-text-fill-color:#111}
+body.light .panel,body.light .fact,body.light .article,body.light .project,body.light .now-card,body.light .contact,body.light .roadmap-step,body.light .community-copy,body.light .profile-demo,body.light .resource-card{background:#fff}
+.brand-wordmark{display:flex;align-items:baseline;gap:8px;letter-spacing:-.06em}
+.brand-sub{font:10px "DM Mono",monospace;letter-spacing:.12em;color:var(--muted)}
+.hero-brand{font:11px "DM Mono",monospace;letter-spacing:.28em;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
