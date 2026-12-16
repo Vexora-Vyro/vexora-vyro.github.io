@@ -104,3 +104,22 @@ body.light .panel,body.light .fact,body.light .article,body.light .project,body.
 .brand-sub{font:10px "DM Mono",monospace;letter-spacing:.12em;color:var(--muted)}
 .hero-brand{font:11px "DM Mono",monospace;letter-spacing:.28em;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Persian / RTL layout and language switch */
+.lang-toggle{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:9px 13px;font:11px "DM Mono",monospace;cursor:pointer;transition:background .2s,border-color .2s}
+.lang-toggle:hover{background:var(--panel2);border-color:var(--muted)}
+body.rtl{font-family:"Vazirmatn",sans-serif;direction:rtl}
+body.rtl .brand-wordmark{letter-spacing:0}
+body.rtl .brand-sub{letter-spacing:.08em}
+body.rtl .hero h1,body.rtl h2,body.rtl h3,body.rtl p,body.rtl .section-kicker,body.rtl .section-intro,body.rtl .fact-label,body.rtl .fact-value,body.rtl .tag,body.rtl .btn,body.rtl .nav-links a,body.rtl .article,body.rtl .project,body.rtl .roadmap-step,body.rtl .resource-card,body.rtl .community-copy,body.rtl .profile-demo,body.rtl .now-card,body.rtl .contact{font-family:"Vazirmatn",sans-serif}
+body.rtl .hero h1{letter-spacing:-.04em}
+body.rtl .nav-links{direction:rtl}
+body.rtl .contact-link:hover{transform:translateX(-3px)}
+body.rtl .visual-feature-copy,body.rtl .visual-tile span{text-align:right}
+body.rtl .visual-tile span{left:auto;right:14px}
+body.rtl .roadmap-step .step-icon{float:left}
+body.rtl .profile-demo label{text-align:right}
+body.rtl .profile-demo input{text-align:right;font-family:"Vazirmatn",sans-serif}
+body.rtl .footer-inner{direction:rtl}
+@media(max-width:600px){.lang-toggle{padding:8px 10px}}
