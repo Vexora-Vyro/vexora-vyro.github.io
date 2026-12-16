@@ -51,7 +51,18 @@ function setLanguage(language){
   document.documentElement.lang=isPersian?'fa':'en';
   document.documentElement.dir=isPersian?'rtl':'ltr';
   document.body.classList.toggle('rtl',isPersian);
-  document.querySelectorAll('body *').forEach(el=>{if(el.children.length===0 && el.childNodes.length===1 && el.firstChild.nodeType===3){const node=el.firstChild;if(!node.dataset.originalText)node.dataset.originalText=node.nodeValue;const original=node.dataset.originalText;const key=original.trim();const value=isPersian?(translations[key]||key):key;node.nodeValue=original.replace(key,value);}});
+  const normalizedTranslations=Object.fromEntries(Object.entries(translations).map(([key,value])=>[key.trim(),value.trim()]));
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let textNode;
+  while(textNode=walker.nextNode()){
+    if(!textNode.parentElement || ['SCRIPT','STYLE'].includes(textNode.parentElement.tagName))continue;
+    if(textNode.__vyroOriginalText===undefined)textNode.__vyroOriginalText=textNode.nodeValue;
+    const original=textNode.__vyroOriginalText;
+    const key=original.trim();
+    if(!key)continue;
+    const translated=isPersian?(normalizedTranslations[key]||key):key;
+    textNode.nodeValue=original.replace(key,translated);
+  }
   document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(el=>{['placeholder','aria-label','alt','title'].forEach(attr=>{if(!el.hasAttribute(attr))return;const key='original-'+attr;if(!el.dataset[key])el.dataset[key]=el.getAttribute(attr);const original=el.dataset[key];el.setAttribute(attr,isPersian?(translations[original]||original):original);});});
   document.getElementById('languageToggle').textContent=isPersian?'English':'فارسی';
   document.getElementById('languageToggle').setAttribute('aria-label',isPersian?'Switch to English':'تغییر زبان به فارسی');
